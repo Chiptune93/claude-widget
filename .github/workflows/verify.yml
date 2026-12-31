@@ -1,0 +1,48 @@
+name: Verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows-rules:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Runtime
+        run: node --version
+      - name: Rules and execution boundaries
+        working-directory: WIN
+        run: npm test
+
+  macos:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Swift tests and app build
+        working-directory: MACs
+        run: swift test --enable-code-coverage
+      - name: Core coverage threshold
+        working-directory: MACs
+        run: swift test --show-codecov-path | python3 ../scripts/check-swift-coverage.py
+      - name: JavaScript tests and shared contract
+        working-directory: WIN
+        run: node --test --experimental-test-coverage --test-coverage-lines=80 --test-coverage-functions=80 "test/*.test.js"
+      - name: Shell syntax
+        run: |
+          for script in MACs/hook/*.sh MACs/scripts/install.sh WIN/hook/*.sh; do
+            bash -n "$script" || exit 1
+          done

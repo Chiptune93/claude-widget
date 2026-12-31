@@ -1,0 +1,62 @@
+{
+  "name": "askbox-core",
+  "version": "0.1.9",
+  "private": true,
+  "type": "module",
+  "main": "app/main.js",
+  "description": "Askbox 의 규칙 층과 창 (WSL+tmux).",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "probe": "node tools/probe.js",
+    "start": "npm run icon && electron .",
+    "icon": "node scripts/make-icon.mjs",
+    "dist": "npm run icon && node scripts/build-info.mjs && electron-builder --win",
+    "app:install": "npm run dist && node scripts/install-app.mjs",
+    "app:uninstall": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$env:LOCALAPPDATA/Programs/Askbox/uninstall.ps1\"",
+    "setup": "node scripts/setup.mjs",
+    "update": "node scripts/update.mjs"
+  },
+  "devDependencies": {
+    "electron": "44.4.3",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "io.github.chiptune93.askbox",
+    "productName": "Askbox",
+    "copyright": "MIT",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "app/**/*",
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Askbox",
+      "deleteAppDataOnUninstall": false,
+      "include": "installer/installer.nsh",
+      "artifactName": "Askbox-Setup-${version}.${ext}"
+    }
+  }
+}

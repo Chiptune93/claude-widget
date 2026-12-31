@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <!-- 바깥에서 무엇도 불러오지 않는다. 이 창은 터미널 화면을 그대로 받는 자리라
+       외부 스크립트가 끼어들 여지를 아예 두지 않는다. -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; img-src 'self' file:; style-src 'self'; script-src 'self'">
+  <title>Askbox</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="renderer.js"></script>
+</body>
+</html>

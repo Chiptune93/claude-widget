@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ko</string>
+	<key>CFBundleExecutable</key>
+	<string>Askbox</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>io.github.chiptune93.askbox</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Askbox</string>
+	<key>CFBundleDisplayName</key>
+	<string>Askbox</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.1.9</string>
+	<key>CFBundleVersion</key>
+	<string>10</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.developer-tools</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<!-- 도크에도 앱 전환기에도 나타나지 않는다. 창 하나가 전부다. -->
+	<key>LSUIElement</key>
+	<true/>
+	<!-- Terminal.app · iTerm2 어댑터가 AppleScript 로 말을 건다. 이 문구가 없으면
+	     macOS 가 권한을 묻지 않고 그냥 거부한다 — 앱은 «터미널을 못 찾음» 으로만 보인다. -->
+	<key>NSAppleEventsUsageDescription</key>
+	<string>터미널이 기다리는 승인 요청을 읽고, 고르신 답을 그 터미널로 되돌려 보내기 위해 필요합니다.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+</dict>
+</plist>

@@ -1,0 +1,93 @@
+name: Release (Windows installer)
+
+# v* 태그를 푸시하면 윈도우 설치 파일을 만들어 이 저장소의 Release 에 올린다.
+#
+# **서명은 없다.** SmartScreen 은 「추가 정보 → 실행」 으로 넘길 수 있지만, Smart App
+# Control 이 켜진 기계는 차단한다(WIN/README.md). 서명이 생기면 이 워크플로에 붙인다.
+#
+# 수동 실행(workflow_dispatch)은 빌드까지만 한다 — 태그를 달기 전 시험용이다.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-windows-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  installer:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: WIN
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Runtime
+        run: node --version
+
+      # 태그와 앱 버전이 어긋나면 이름표와 내용이 다른 설치 파일이 나간다.
+      - name: Tag matches package version
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          if ("v$version" -ne $env:GITHUB_REF_NAME) {
+            throw "package.json 버전 $version 와 태그 $env:GITHUB_REF_NAME 가 다릅니다"
+          }
+
+      - name: Install (lockfile)
+        run: npm ci
+
+      - name: Rules and execution boundaries
+        run: npm test
+
+      - name: Build installer (x64, unsigned)
+        run: npm run dist -- --publish never
+
+      - name: Checksum
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $exe = "dist/Askbox-Setup-$version.exe"
+          if (-not (Test-Path $exe)) { throw "설치 파일이 없습니다: $exe" }
+          $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  Askbox-Setup-$version.exe" | Out-File "$exe.sha256" -Encoding ascii
+          Get-Item $exe | Select-Object Name, Length
+          Get-Content "$exe.sha256"
+
+      - name: Publish to Release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          $version = $tag.TrimStart('v')
+          $files = @("dist/Askbox-Setup-$version.exe", "dist/Askbox-Setup-$version.exe.sha256")
+          $notes = @"
+          ## Windows — ``Askbox-Setup-$version.exe``
+
+          윈도우 설치 파일 (x64 · 사용자 단위 설치 · 관리자 권한 불필요)
+
+          - **서명이 없다.** 「Windows의 PC 보호」 창이 뜨면 **추가 정보 → 실행**.
+          - **Smart App Control 이 켜진 기계에서는 차단된다.** 그때는 소스 설치(``npm run setup``)를 쓴다.
+          - WSL 과 그 안의 tmux 가 필요하다.
+          - 설정·기록은 ``%APPDATA%\Askbox`` 에 있고 제거해도 남는다.
+          "@
+          gh release view $tag --repo $env:GITHUB_REPOSITORY *> $null
+          if ($LASTEXITCODE -eq 0) {
+            # 다시 돌린 경우 — 같은 이름의 파일만 바꿔 올린다.
+            gh release upload $tag @files --clobber --repo $env:GITHUB_REPOSITORY
+          } else {
+            gh release create $tag @files --title "Askbox $tag" --notes $notes --repo $env:GITHUB_REPOSITORY
+          }

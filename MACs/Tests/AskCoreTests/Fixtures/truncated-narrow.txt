@@ -1,0 +1,14 @@
+ "switch to auto mode" below
+
+   touch /tmp/loopB-tiny.txt && ls -l /tmp/loopB-tiny.txt
+   Create empty file in tmp
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and allow access to /private/tmp and touch
+      /tmp/loopB-tiny.txt commands
+   3. Yes, and switch to auto mode · auto mode handles these
+      prompts for you
+   4. No
+
+ Esc to cancel · Tab to amend

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; img-src 'self' file: data:; style-src 'self'; script-src 'self'">
+  <title>Askbox 설정</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="settings">
+  <!--
+    구성은 맥 판 `MACs/Sources/Askbox/SettingsView.swift` 를 그대로 따른다.
+    **「저장」 단추가 없다** — 고른 것이 곧바로 파일에 남는다.
+    섹션은 선이 아니라 **여백과 제목 위계**로 나눈다. 선은 성격이 다른 마지막
+    블록(바닥) 앞에만 한 번 긋는다.
+  -->
+  <div id="root"></div>
+  <script type="module" src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "measured_at": "2026-09-24T09:40:22.075603+00:00",
+  "platform": "Darwin 27.0.0",
+  "tmux": "tmux 3.7b",
+  "scope": "Isolated empty panes; transport only; excludes app parser, hooks and WSL startup",
+  "results": [
+    {
+      "panes": 1,
+      "iterations": 30,
+      "spawn_batch": {
+        "median_ms": 7.68,
+        "p95_ms": 8.089
+      },
+      "persistent_control": {
+        "median_ms": 0.209,
+        "p95_ms": 0.249
+      },
+      "spawned_clients_per_scan": {
+        "spawn_batch": 2,
+        "persistent_control": 0
+      }
+    },
+    {
+      "panes": 4,
+      "iterations": 30,
+      "spawn_batch": {
+        "median_ms": 7.595,
+        "p95_ms": 8.5
+      },
+      "persistent_control": {
+        "median_ms": 0.477,
+        "p95_ms": 0.547
+      },
+      "spawned_clients_per_scan": {
+        "spawn_batch": 2,
+        "persistent_control": 0
+      }
+    },
+    {
+      "panes": 12,
+      "iterations": 30,
+      "spawn_batch": {
+        "median_ms": 8.209,
+        "p95_ms": 8.745
+      },
+      "persistent_control": {
+        "median_ms": 1.195,
+        "p95_ms": 1.257
+      },
+      "spawned_clients_per_scan": {
+        "spawn_batch": 2,
+        "persistent_control": 0
+      }
+    }
+  ]
+}

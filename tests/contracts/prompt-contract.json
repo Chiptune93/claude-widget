@@ -1,0 +1,601 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "file": "false-positive-prose.txt",
+      "expected": null
+    },
+    {
+      "file": "false-positive-quoted.txt",
+      "expected": null
+    },
+    {
+      "file": "form-submit.txt",
+      "expected": {
+        "title": "Review your answers",
+        "question": "Ready to submit your answers?",
+        "body": "● 어떤 색상 테마로 진행할까요?\n→ 다크 (권장)\n● 본문 폰트 크기는 어느 정도로 할까요?\n→ 14px (권장)",
+        "options": [
+          {
+            "number": 1,
+            "label": "Submit answers",
+            "isSelected": true,
+            "isTextInput": false,
+            "isChecked": null
+          },
+          {
+            "number": 2,
+            "label": "Cancel",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": null
+          }
+        ],
+        "canCancel": false,
+        "hiddenLineCount": 0,
+        "isNumbered": true,
+        "multiSelect": null,
+        "form": {
+          "steps": [
+            {
+              "title": "색상 테마",
+              "isAnswered": true,
+              "isSubmit": false
+            },
+            {
+              "title": "폰트 크기",
+              "isAnswered": true,
+              "isSubmit": false
+            },
+            {
+              "title": "Submit",
+              "isAnswered": false,
+              "isSubmit": true
+            }
+          ],
+          "total": 2,
+          "answeredCount": 2,
+          "isSubmitStage": true,
+          "label": "제출 — 2문항 답함"
+        }
+      }
+    },
+    {
+      "file": "form-text-input.txt",
+      "expected": {
+        "title": "☐ 위젯 이름",
+        "question": "데스크톱 위젯의 이름을 뭐로 할까요?",
+        "body": "",
+        "options": [
+          {
+            "number": 1,
+            "label": "Glance 한눈에 본다는 뜻. 짧고 발음이 쉬워 앱 이름·번들 ID 로 쓰기 좋습니다.",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": null
+          },
+          {
+            "number": 2,
+            "label": "Deskmate 데스크톱 곁에 두는 동반자 느낌. 친근하고 용도가 바로 전달됩니다.",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": null
+          },
+          {
+            "number": 3,
+            "label": "Pinboard 바탕화면에 정보를 핀으로 꽂아 둔다는 은유. 여러 위젯을 붙이는 구조와 잘 맞습니다.",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": null
+          },
+          {
+            "number": 4,
+            "label": "ClaudeAsk",
+            "isSelected": true,
+            "isTextInput": false,
+            "isChecked": null
+          },
+          {
+            "number": 5,
+            "label": "Chat about this",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": null
+          }
+        ],
+        "canCancel": true,
+        "hiddenLineCount": 0,
+        "isNumbered": true,
+        "multiSelect": null,
+        "form": {
+          "steps": [
+            {
+              "title": "위젯 이름",
+              "isAnswered": false,
+              "isSubmit": false
+            }
+          ],
+          "total": 1,
+          "answeredCount": 0,
+          "isSubmitStage": false,
+          "label": null
+        }
+      }
+    },
+    {
+      "file": "mcp-tool-prompt.txt",
+      "expected": {
+        "title": "Tool use",
+        "question": "Do you want to proceed?",
+        "body": "demo-mcp — triggerBuild · demo-jenkinsxxx (jenk… Tool: (MCP)\njobFullName: \"demo-build-svc\"",
+        "options": [
+          {
+            "number": 1,
+            "label": "Yes",
+            "isSelected": true,
+            "isTextInput": false,
+            "isChecked": null
+          },
+          {
+            "number": 2,
+            "label": "No",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": null
+          }
+        ],
+        "canCancel": true,
+        "hiddenLineCount": 5,
+        "isNumbered": true,
+        "multiSelect": null,
+        "form": null
+      }
+    },
+    {
+      "file": "multi-select-checked.txt",
+      "expected": {
+        "title": "",
+        "question": "어떤 과일을 고르시겠어요?",
+        "body": "",
+        "options": [
+          {
+            "number": 1,
+            "label": "사과 사과를 선택합니다.",
+            "isSelected": true,
+            "isTextInput": false,
+            "isChecked": true
+          },
+          {
+            "number": 2,
+            "label": "바나나 바나나를 선택합니다.",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": false
+          },
+          {
+            "number": 3,
+            "label": "체리 체리를 선택합니다.",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": true
+          },
+          {
+            "number": 4,
+            "label": "Type something",
+            "isSelected": false,
+            "isTextInput": true,
+            "isChecked": false
+          },
+          {
+            "number": 5,
+            "label": "Chat about this",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": null
+          }
+        ],
+        "canCancel": true,
+        "hiddenLineCount": 0,
+        "isNumbered": true,
+        "multiSelect": {
+          "advanceLabel": "Next",
+          "cursorOnAdvance": false
+        },
+        "form": {
+          "steps": [
+            {
+              "title": "과일",
+              "isAnswered": true,
+              "isSubmit": false
+            },
+            {
+              "title": "예/아니오",
+              "isAnswered": false,
+              "isSubmit": false
+            },
+            {
+              "title": "Submit",
+              "isAnswered": false,
+              "isSubmit": true
+            }
+          ],
+          "total": 2,
+          "answeredCount": 1,
+          "isSubmitStage": false,
+          "label": "2문항 폼 — 여러 개 고르기",
+          "choosingMany": true
+        }
+      }
+    },
+    {
+      "file": "multi-select-single-submit.txt",
+      "expected": {
+        "title": "",
+        "question": "어떤 색을 고르시겠어요?",
+        "body": "",
+        "options": [
+          {
+            "number": 1,
+            "label": "빨강 빨강을 선택합니다.",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": true
+          },
+          {
+            "number": 2,
+            "label": "초록 초록을 선택합니다.",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": false
+          },
+          {
+            "number": 3,
+            "label": "파랑 파랑을 선택합니다.",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": true
+          },
+          {
+            "number": 4,
+            "label": "Type something",
+            "isSelected": false,
+            "isTextInput": true,
+            "isChecked": false
+          },
+          {
+            "number": 5,
+            "label": "Chat about this",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": null
+          }
+        ],
+        "canCancel": true,
+        "hiddenLineCount": 0,
+        "isNumbered": true,
+        "multiSelect": {
+          "advanceLabel": "Submit",
+          "cursorOnAdvance": true
+        },
+        "form": {
+          "steps": [
+            {
+              "title": "색상",
+              "isAnswered": true,
+              "isSubmit": false
+            },
+            {
+              "title": "Submit",
+              "isAnswered": false,
+              "isSubmit": true
+            }
+          ],
+          "total": 1,
+          "answeredCount": 1,
+          "isSubmitStage": false,
+          "label": null,
+          "choosingMany": true
+        }
+      }
+    },
+    {
+      "file": "multi-select.txt",
+      "expected": {
+        "title": "",
+        "question": "어떤 과일을 고르시겠어요?",
+        "body": "",
+        "options": [
+          {
+            "number": 1,
+            "label": "사과 사과를 선택합니다.",
+            "isSelected": true,
+            "isTextInput": false,
+            "isChecked": false
+          },
+          {
+            "number": 2,
+            "label": "바나나 바나나를 선택합니다.",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": false
+          },
+          {
+            "number": 3,
+            "label": "체리 체리를 선택합니다.",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": false
+          },
+          {
+            "number": 4,
+            "label": "Type something",
+            "isSelected": false,
+            "isTextInput": true,
+            "isChecked": false
+          },
+          {
+            "number": 5,
+            "label": "Chat about this",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": null
+          }
+        ],
+        "canCancel": true,
+        "hiddenLineCount": 0,
+        "isNumbered": true,
+        "multiSelect": {
+          "advanceLabel": "Next",
+          "cursorOnAdvance": false
+        },
+        "form": {
+          "steps": [
+            {
+              "title": "과일",
+              "isAnswered": false,
+              "isSubmit": false
+            },
+            {
+              "title": "예/아니오",
+              "isAnswered": false,
+              "isSubmit": false
+            },
+            {
+              "title": "Submit",
+              "isAnswered": false,
+              "isSubmit": true
+            }
+          ],
+          "total": 2,
+          "answeredCount": 0,
+          "isSubmitStage": false,
+          "label": "2문항 폼 — 여러 개 고르기",
+          "choosingMany": true
+        }
+      }
+    },
+    {
+      "file": "permission-prompt.txt",
+      "expected": {
+        "title": "Bash command",
+        "question": "Do you want to proceed?",
+        "body": "touch /tmp/scratch-ask-sample-target.txt && ls -l /tmp/scratch-ask-sample-target.txt\nCreate empty file and list it",
+        "options": [
+          {
+            "number": 1,
+            "label": "Yes",
+            "isSelected": true,
+            "isTextInput": false,
+            "isChecked": null
+          },
+          {
+            "number": 2,
+            "label": "Yes, and allow access to /tmp and touch /tmp/scratch-ask-sample-target.txt commands",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": null
+          },
+          {
+            "number": 3,
+            "label": "Yes, and switch to auto mode · auto mode handles these prompts for you",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": null
+          },
+          {
+            "number": 4,
+            "label": "No",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": null
+          }
+        ],
+        "canCancel": true,
+        "hiddenLineCount": 0,
+        "isNumbered": true,
+        "multiSelect": null,
+        "form": null
+      }
+    },
+    {
+      "file": "question-form.txt",
+      "expected": {
+        "title": "",
+        "question": "README 본문(실측 기록·함정 표·검증 로그·트러블슈팅)을 어디로 보낼까요? git 저장소가 아니라 덮어쓰면 복구가 안 됩니다.",
+        "body": "",
+        "options": [
+          {
+            "number": 1,
+            "label": "docs/ 로 분할 이관 (권장) 주제별로 docs/*.md 로 쪼개 옮기고 README 3줄에서 링크. 내용 손실 0, docs/ 에 이미 샘플 자료가 있어 자리가 자연스럽다.",
+            "isSelected": true,
+            "isTextInput": false,
+            "isChecked": null
+          },
+          {
+            "number": 2,
+            "label": "docs/README-full.md 한 장으로 통째 이관 지금 파일을 그대로 옮기고 README 만 3줄로 새로 쓴다. 가장 단순하고 빠르지만 긴 문서는 그대로 남는다.",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": null
+          },
+          {
+            "number": 3,
+            "label": "3줄만 남기고 나머지 삭제 실측 기록·함정 표가 영구 소실된다. 되돌릴 백업이 없으므로 권장하지 않는다.",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": null
+          },
+          {
+            "number": 4,
+            "label": "Type something.",
+            "isSelected": false,
+            "isTextInput": true,
+            "isChecked": null
+          },
+          {
+            "number": 5,
+            "label": "Chat about this",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": null
+          }
+        ],
+        "canCancel": true,
+        "hiddenLineCount": 0,
+        "isNumbered": true,
+        "multiSelect": null,
+        "form": {
+          "steps": [
+            {
+              "title": "본문 처리",
+              "isAnswered": false,
+              "isSubmit": false
+            },
+            {
+              "title": "3줄 구성",
+              "isAnswered": false,
+              "isSubmit": false
+            },
+            {
+              "title": "Submit",
+              "isAnswered": false,
+              "isSubmit": true
+            }
+          ],
+          "total": 2,
+          "answeredCount": 0,
+          "isSubmitStage": false,
+          "label": "2문항 중 1번째"
+        }
+      }
+    },
+    {
+      "file": "truncated-narrow.txt",
+      "expected": {
+        "title": "",
+        "question": "Do you want to proceed?",
+        "body": "touch /tmp/loopB-tiny.txt && ls -l /tmp/loopB-tiny.txt\nCreate empty file in tmp",
+        "options": [
+          {
+            "number": 1,
+            "label": "Yes",
+            "isSelected": true,
+            "isTextInput": false,
+            "isChecked": null
+          },
+          {
+            "number": 2,
+            "label": "Yes, and allow access to /private/tmp and touch /tmp/loopB-tiny.txt commands",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": null
+          },
+          {
+            "number": 3,
+            "label": "Yes, and switch to auto mode · auto mode handles these prompts for you",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": null
+          },
+          {
+            "number": 4,
+            "label": "No",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": null
+          }
+        ],
+        "canCancel": true,
+        "hiddenLineCount": 0,
+        "isNumbered": true,
+        "multiSelect": null,
+        "form": null
+      }
+    },
+    {
+      "file": "trust-dialog.txt",
+      "expected": {
+        "title": "Accessing workspace:",
+        "question": "Security guide",
+        "body": "/private/var/folders/f_/2btnf0x17qb874678f4pv6680000gn/T/tmp.E14icq3v6N\nQuick safety check: Is this a project you created or one you trust? (Like your own code, a well-known open source\nproject, or work from your team). If not, take a moment to review what's in this folder first.\nClaude Code'll be able to read, edit, and execute files here.",
+        "options": [
+          {
+            "number": 1,
+            "label": "No, exit",
+            "isSelected": true,
+            "isTextInput": false,
+            "isChecked": null
+          },
+          {
+            "number": 2,
+            "label": "Yes, I trust this folder",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": null
+          }
+        ],
+        "canCancel": true,
+        "hiddenLineCount": 0,
+        "isNumbered": false,
+        "multiSelect": null,
+        "form": null
+      }
+    },
+    {
+      "file": "write-permission.txt",
+      "expected": {
+        "title": "Create file",
+        "question": "Do you want to create loop2-write-target.txt?",
+        "body": "../../../../../../tmp/loop2-write-target.txt\n1 hello",
+        "options": [
+          {
+            "number": 1,
+            "label": "Yes",
+            "isSelected": true,
+            "isTextInput": false,
+            "isChecked": null
+          },
+          {
+            "number": 2,
+            "label": "Yes, and switch to accept edits (auto-approve file edits and common file commands) for this session; Yes, and always allow access to /tmp, /private/tmp for this session (shift+tab)",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": null
+          },
+          {
+            "number": 3,
+            "label": "No",
+            "isSelected": false,
+            "isTextInput": false,
+            "isChecked": null
+          }
+        ],
+        "canCancel": true,
+        "hiddenLineCount": 0,
+        "isNumbered": true,
+        "multiSelect": null,
+        "form": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+      304              givenInventory(
+      305                      item("sample-001", "RED", "small", "boxed", 10, 10),
+      306                      item(DEFAULT_SAMPLE, "BLUE", "large", "loose", 20, 20));
+     ...
+      313          }
+     … 57 more lines
+  ⎿  Allowed by auto mode classifier
+
+  Ran 1 shell command
+
+⏺ 예시 메모를 남깁니다.
+
+  Called Example Notes
+
+⏺ 메모를 남겼습니다(1). 다음 단계까지 10분 대기를 백그라운드로 걸고, 그동안 예제 빌드를 진행하겠습니다.
+
+  트리거 대상: demo-build-svc (demo-jenkins) — 예제 브랜치 고정, 파라미터 없음. 현재 예제 커밋이라 샘플 수정 + 테스트 정정이
+  함께 들어갑니다. 연습용 잡입니다.
+
+  Waiting 10 minutes for the next demo step
+  ⎿  $ sleep 600 && echo "10분 경과 — 다음 단계 진행 가능 (예제 대기 끝)"
+
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Tool use
+
+   demo-mcp — triggerBuild · demo-jenkinsxxx (jenk… Tool: (MCP)
+
+   jobFullName: "demo-build-svc"
+
+   About the demo-mcp — triggerBuild · demo-jenkinsxxx (jenk… Tool:
+   │ [demo-jenkins · dev · jenkin]
+   │ Trigger a build for a Jenkins job
+
+ │ Ask rule mcp__demo-mcp____demo-jenkins__triggerBuild overrides auto mode for this tool.
+ /permissions to let auto mode decide
+
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. No
+
+ Esc to cancel · Tab to amend

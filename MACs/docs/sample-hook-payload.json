@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "ts": 1789983383.322824,
+  "pane": "%1",
+  "tmuxSession": "demo-session",
+  "hook": {
+    "session_id": "00000000-0000-4000-8000-000000000000",
+    "transcript_path": "/Users/you/.claude/projects/-Users-you-work-demo/00000000-0000-4000-8000-000000000000.jsonl",
+    "cwd": "/Users/you/work/demo",
+    "scratchpad_dir": "/private/tmp/claude-501/-Users-you-work-demo/scratchpad",
+    "prompt_id": "00000000-0000-4000-8000-000000000001",
+    "hook_event_name": "Notification",
+    "message": "Claude needs your permission",
+    "notification_type": "permission_prompt"
+  }
+}

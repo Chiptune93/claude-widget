@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>io.github.chiptune93.askbox.login</string>
+	<!-- BundleProgram 은 **번들 기준 상대경로**다. 절대경로를 박으면 앱을 옮긴
+	     순간 조용히 안 뜨고, 사용자는 «로그인 항목이 켜져 있는데 안 뜬다» 를 본다. -->
+	<key>BundleProgram</key>
+	<string>Contents/MacOS/Askbox</string>
+	<key>RunAtLoad</key>
+	<true/>
+	<!-- 사용자가 직접 종료했으면 그 뜻을 존중한다. 되살리지 않는다. -->
+	<key>KeepAlive</key>
+	<false/>
+	<key>ProcessType</key>
+	<string>Interactive</string>
+</dict>
+</plist>
