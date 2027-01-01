@@ -1,10 +1,10 @@
 #!/bin/bash
-# Askbox.app 번들 조립. swift build 산출물을 .app 구조로 감싸고 서명한다.
+# claude-widget.app 번들 조립. swift build 산출물을 .app 구조로 감싸고 서명한다.
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CONFIG="${CONFIG:-release}"
-APP_NAME="Askbox"
+APP_NAME="claude-widget"
 BUILD_DIR="$ROOT/build"
 APP="$BUILD_DIR/$APP_NAME.app"
 

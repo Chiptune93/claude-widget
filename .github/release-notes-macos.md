@@ -1,8 +1,8 @@
-## macOS — `Askbox-{version}-macos-arm64.zip`
+## macOS — `claude-widget-{version}-macos-arm64.zip`
 
 Apple Silicon(arm64) 전용 · ad-hoc 서명 · 공증 없음
 
-1. zip 을 풀고 `Askbox.app` 을 **응용 프로그램 폴더로 먼저 옮긴다.** 다운로드 폴더에서 바로 열면 로그인 자동 실행이 제대로 걸리지 않을 수 있다.
+1. zip 을 풀고 `claude-widget.app` 을 **응용 프로그램 폴더로 먼저 옮긴다.** 다운로드 폴더에서 바로 열면 로그인 자동 실행이 제대로 걸리지 않을 수 있다.
 2. 앱을 열면 「확인되지 않은 개발자」 경고가 뜬다 — **완료**를 누른다.
 3. 시스템 설정 › 개인정보 보호 및 보안 맨 아래의 **「그래도 열기」** → 다시 **열기**.
 

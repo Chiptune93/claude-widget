@@ -2,8 +2,8 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-DEST="$HOME/Applications/Askbox.app"
-LEGACY="$HOME/Applications/claude-widget.app"
+DEST="$HOME/Applications/claude-widget.app"
+LEGACY="$HOME/Applications/Askbox.app"
 LSREGISTER=/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/Support/lsregister
 running=no
 restore_login=no
@@ -14,15 +14,15 @@ for app in "$DEST" "$LEGACY"; do
   [[ "$identifier" == io.github.chiptune93.askbox ]] || { echo "다른 앱이 설치 경로를 사용합니다: $app" >&2; exit 1; }
 done
 
-if [[ -x "$LEGACY/Contents/MacOS/claude-widget" ]]; then
-  status=$("$LEGACY/Contents/MacOS/claude-widget" --login-status)
+if [[ -x "$LEGACY/Contents/MacOS/Askbox" ]]; then
+  status=$("$LEGACY/Contents/MacOS/Askbox" --login-status)
   if [[ "$status" == *"로그인하면 저절로 뜹니다"* || "$status" == *"시스템 설정에서 허용해야 켜집니다"* ]]; then
     restore_login=yes
-    "$LEGACY/Contents/MacOS/claude-widget" --login-off
+    "$LEGACY/Contents/MacOS/Askbox" --login-off
   fi
 fi
 
-for executable in "$DEST/Contents/MacOS/Askbox" "$LEGACY/Contents/MacOS/claude-widget"; do
+for executable in "$DEST/Contents/MacOS/claude-widget" "$LEGACY/Contents/MacOS/Askbox"; do
   if pgrep -f "^$executable$" >/dev/null; then
     running=yes
     pkill -f "^$executable$"
@@ -36,9 +36,9 @@ for executable in "$DEST/Contents/MacOS/Askbox" "$LEGACY/Contents/MacOS/claude-w
 done
 
 mkdir -p "$HOME/Applications"
-ditto "$ROOT/build/Askbox.app" "$DEST"
+ditto "$ROOT/build/claude-widget.app" "$DEST"
 if [[ "$restore_login" == yes ]]; then
-  "$DEST/Contents/MacOS/Askbox" --login-on
+  "$DEST/Contents/MacOS/claude-widget" --login-on
 fi
 if [[ -d "$LEGACY" ]]; then
   "$LSREGISTER" -u "$LEGACY" >/dev/null 2>&1 || true

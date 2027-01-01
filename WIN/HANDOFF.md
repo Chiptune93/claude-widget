@@ -152,7 +152,7 @@ NSIS 설치기 → 복사 설치 → **묶지 않기**. 매번 **측정이 앞�
 > `HKCU\...\Run` 을 다룬다 — `app/login-item.js`. 인자(앱 폴더)가 빠지면 로그인할 때
 > 맨 Electron 창이 뜨므로, **무엇이 적히는지 아는 것**이 중요하다.
 
-> **창을 고칠 때는 `Askbox --capture <파일>` 로 찍어서 본다**(설정 창은 `--capture-settings`,
+> **창을 고칠 때는 `claude-widget --capture <파일>` 로 찍어서 본다**(설정 창은 `--capture-settings`,
 > 트레이가 든 그림은 `--capture-tray`). 가짜 상태로 만든
 > 미리보기는 거짓말을 한다 — 실제로 `form` 객체를 통째로 넘겨 화면에 `[object Object]`
 > 가 뜨고 있었는데, 미리보기에서는 문자열을 손으로 넣어서 안 드러났다(2026-09-23).
@@ -185,10 +185,9 @@ NSIS 설치기 → 복사 설치 → **묶지 않기**. 매번 **측정이 앞�
 5. **비밀번호·자격증명을 받는 자리는 잡지 않는다.** 입력값이 이 프로세스를 지나가고
    기록 파일에 남는다. 승인 게이트를 편하게 만들려다 자격증명 수집기가 되는 건
    맞바꿀 것이 아니다.
-6. **이름에 `Claude` · `Anthropic` 을 쓰지 않는다.** 제품·기능 이름과 로고에 쓰는 것은
-   [Claude Code 법적 고지](https://code.claude.com/docs/en/legal-and-compliance)가 금지한다.
-   평문으로 「Claude Code 세션의 승인 요청을 모은다」 라고 적는 것은 된다.
-   앱 이름은 `Askbox`, 번들 식별자는 `io.github.chiptune93.askbox` 다.
+6. **이름을 함부로 바꾸지 않는다.** 앱 이름은 저장소와 같은 `claude-widget` 이고(사람이 정했다),
+   번들 식별자는 `io.github.chiptune93.askbox` 다. Anthropic 의 공식 도구로 보이게 쓰거나
+   로고를 쓰지 않는다 — [Claude Code 법적 고지](https://code.claude.com/docs/en/legal-and-compliance)를 본다.
 7. **커밋은 `main` 한 줄에 직접**(이 저장소는 승격 사다리가 없다). 메시지 형식은
    `main :emoji: 한국어 명령형 요약` + 본문 불릿. 커밋·푸시는 **사용자가 요청할 때만**.
 

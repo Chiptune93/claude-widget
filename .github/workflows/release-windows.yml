@@ -59,10 +59,10 @@ jobs:
       - name: Checksum
         run: |
           $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
-          $exe = "dist/Askbox-Setup-$version.exe"
+          $exe = "dist/claude-widget-Setup-$version.exe"
           if (-not (Test-Path $exe)) { throw "설치 파일이 없습니다: $exe" }
           $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
-          "$hash  Askbox-Setup-$version.exe" | Out-File "$exe.sha256" -Encoding ascii
+          "$hash  claude-widget-Setup-$version.exe" | Out-File "$exe.sha256" -Encoding ascii
           Get-Item $exe | Select-Object Name, Length
           Get-Content "$exe.sha256"
 
@@ -73,9 +73,9 @@ jobs:
         run: |
           $tag = $env:GITHUB_REF_NAME
           $version = $tag.TrimStart('v')
-          $files = @("dist/Askbox-Setup-$version.exe", "dist/Askbox-Setup-$version.exe.sha256")
+          $files = @("dist/claude-widget-Setup-$version.exe", "dist/claude-widget-Setup-$version.exe.sha256")
           $notes = @"
-          ## Windows — ``Askbox-Setup-$version.exe``
+          ## Windows — ``claude-widget-Setup-$version.exe``
 
           윈도우 설치 파일 (x64 · 사용자 단위 설치 · 관리자 권한 불필요)
 
@@ -89,5 +89,5 @@ jobs:
             # 다시 돌린 경우 — 같은 이름의 파일만 바꿔 올린다.
             gh release upload $tag @files --clobber --repo $env:GITHUB_REPOSITORY
           } else {
-            gh release create $tag @files --title "Askbox $tag" --notes $notes --repo $env:GITHUB_REPOSITORY
+            gh release create $tag @files --title "claude-widget $tag" --notes $notes --repo $env:GITHUB_REPOSITORY
           }

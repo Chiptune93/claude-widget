@@ -1,5 +1,5 @@
 #!/bin/bash
-# Askbox 설치 한 바퀴 — 사전점검 → 빌드·설치 → Notification 훅 등록 → 실행.
+# claude-widget 설치 한 바퀴 — 사전점검 → 빌드·설치 → Notification 훅 등록 → 실행.
 #
 # `make install` 은 앱만 깐다. 다른 저장소에서도 알림 신호를 받으려면
 # Notification 훅 등록이 필요하다. 훅이 없으면 15초 보조 스캔으로 확인한다.
@@ -10,7 +10,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 HOOK="$ROOT/hook/askbox-hook.sh"
 SETTINGS="$HOME/.claude/settings.json"
-APP="$HOME/Applications/Askbox.app"
+APP="$HOME/Applications/claude-widget.app"
 
 WITH_HOOK=yes
 LAUNCH=yes

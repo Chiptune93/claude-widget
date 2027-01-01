@@ -37,8 +37,8 @@ plist_version=$(git -C "$ROOT" show "$TAG:MACs/Resources/Info.plist" \
 
 OUT="$ROOT/release-files/$TAG"
 mkdir -p "$OUT"
-ZIP="Askbox-$VERSION-macos-arm64.zip"
-EXE="Askbox-Setup-$VERSION.exe"
+ZIP="claude-widget-$VERSION-macos-arm64.zip"
+EXE="claude-widget-Setup-$VERSION.exe"
 
 # ── 1. 맥 zip — 태그 시점 코드로 ─────────────────────────────────────────────
 echo "🍎 맥 zip ($TAG)"
@@ -52,7 +52,7 @@ git -C "$ROOT" worktree add --detach "$WORK/src" "$TAG" >/dev/null
 mkdir -p "$WORK/src/MACs/build" && touch "$WORK/src/MACs/build/.metadata_never_index"
 (cd "$WORK/src/MACs" && APP_SIGN_IDENTITY=- CONFIG=release ./scripts/bundle.sh >"$WORK/bundle.log" 2>&1) \
   || { tail -20 "$WORK/bundle.log" >&2; fail "맥 빌드에 실패했습니다"; }
-APP="$WORK/src/MACs/build/Askbox.app"
+APP="$WORK/src/MACs/build/claude-widget.app"
 built=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Contents/Info.plist")
 [[ "$built" == "$VERSION" ]] || fail "빌드한 앱 버전이 $built 입니다"
 codesign --verify --deep --strict "$APP" || fail "서명 검증에 실패했습니다"

@@ -1,4 +1,4 @@
-# Askbox — 디자인 기준
+# claude-widget — 디자인 기준
 
 새로 정한 것이 아니라 **이미 쓰고 있는 값**을 옮겨 적은 것이다 (`Sources/Askbox/Design.swift`).
 개선은 이 값 안에서 한다. 값을 벗어나는 제안은 `/design-restyle` 의 몫이다.

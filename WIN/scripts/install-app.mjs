@@ -51,7 +51,7 @@ const psq = (value) => `'${String(value).replace(/'/g, "''")}'`;
 
 const fail = (m) => { console.error(`❌ ${m}`); process.exit(1); };
 
-if (!existsSync(join(SOURCE, 'Askbox.exe'))) {
+if (!existsSync(join(SOURCE, 'claude-widget.exe'))) {
   fail(`묶은 것이 없습니다: ${SOURCE}\n   먼저 npm run dist 를 돌리세요.`);
 }
 
@@ -99,12 +99,12 @@ const shortcut = (lnk) => ps(
   + `$s.IconLocation=${psq(EXE)};`
   + `$s.Description='터미널이 묻는 것을 데스크톱에서 답한다';$s.Save()`);
 
-const startMenu = join(process.env.APPDATA ?? '', 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Askbox.lnk');
-const desktop = join(process.env.USERPROFILE ?? '', 'Desktop', 'Askbox.lnk');
+const startMenu = join(process.env.APPDATA ?? '', 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'claude-widget.lnk');
+const desktop = join(process.env.USERPROFILE ?? '', 'Desktop', 'claude-widget.lnk');
 for (const [name, lnk] of [['시작 메뉴', startMenu], ['바탕화면', desktop]]) {
   const saved = shortcut(lnk);
   console.log(saved.ok ? `🔗 ${name} 바로가기` : `⚠️  ${name} 바로가기를 못 만들었습니다`);
-  if (saved.ok) ps(shortcutMigrationScript(join(dirname(lnk), 'claude-widget.lnk'), lnk, [paths.legacyExecutable]));
+  if (saved.ok) ps(shortcutMigrationScript(join(dirname(lnk), 'Askbox.lnk'), lnk, [paths.legacyExecutable]));
 }
 
 // ── 4. 「설정 › 앱」 에 보이게 ────────────────────────────────────────────────
@@ -118,9 +118,9 @@ const key = psq('HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\
 const uninstallCommand = `powershell.exe -NoProfile -ExecutionPolicy Bypass -File "${join(TARGET, 'uninstall.ps1')}"`;
 const reg = ps([
   `New-Item -Path ${key} -Force | Out-Null`,
-  `Set-ItemProperty ${key} DisplayName 'Askbox'`,
+  `Set-ItemProperty ${key} DisplayName 'claude-widget'`,
   `Set-ItemProperty ${key} DisplayVersion ${psq(version)}`,
-  `Set-ItemProperty ${key} Publisher 'Askbox'`,
+  `Set-ItemProperty ${key} Publisher 'claude-widget'`,
   `Set-ItemProperty ${key} InstallLocation ${psq(TARGET)}`,
   `Set-ItemProperty ${key} DisplayIcon ${psq(EXE)}`,
   `Set-ItemProperty ${key} NoModify 1 -Type DWord`,

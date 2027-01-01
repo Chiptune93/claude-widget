@@ -72,7 +72,7 @@ npm run dist                                                        # 배포용 
 - `install.ps1` 은 **설치기가 아니라 «이 기계에서 돌 수 있는가» 를 재는 도구**다 —
   이름 때문에 헷갈리기 쉽다. `npm test` 와 `probe.js` 는 의존성 없이 돈다.
 - **`npm run dist` 를 이 기계의 설치 요청 답으로 쓰지 않는다.** 설치 요청은 여전히 `npm run setup` 이다.
-  `dist` 는 **남에게 나눠 줄 설치 파일**(`dist\Askbox-Setup-<버전>.exe`, NSIS · 사용자 단위)을
+  `dist` 는 **남에게 나눠 줄 설치 파일**(`dist\claude-widget-Setup-<버전>.exe`, NSIS · 사용자 단위)을
   만든다 — 보통은 손으로 돌리지 않고 `v*` 태그를 달면 `.github/workflows/release-windows.yml` 이
   만들어 Release 에 올린다. **서명이 없어서** SmartScreen 경고를 넘겨야 하고, SAC 가 켜진 기계는
   **차단**한다(CodeIntegrity 3033·3077). 가르는 것은 평판이라 코드 서명이 생기기 전까지 이 조건은 그대로다.

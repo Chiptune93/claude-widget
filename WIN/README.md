@@ -1,14 +1,15 @@
-# Askbox (Windows)
+# claude-widget (Windows)
 
-제품 표시명·실행 파일·바로가기는 `Askbox`다. 설치 경로는
-`%LOCALAPPDATA%\Programs\Askbox`, 실행 파일은 `Askbox.exe`다.
-설정·기록·알림은 `%APPDATA%\Askbox`에 둔다.
+제품 표시명·실행 파일·바로가기는 `claude-widget`이다. 설치 경로는
+`%LOCALAPPDATA%\Programs\claude-widget`, 실행 파일은 `claude-widget.exe`다.
+설정·기록·알림은 `%APPDATA%\Askbox`를 그대로 사용하며 앱 ID와 훅 경로도 유지한다.
 설치 시 옛 실행 파일을 가리키는 바로가기와 자동 실행 경로를 갱신한다.
-v0.1.9 까지 쓰던 `%LOCALAPPDATA%\Programs\claude-widget` 폴더는 복구용으로 보존한다.
+기존 `%LOCALAPPDATA%\Programs\Askbox` 폴더는 복구용으로 보존한다.
+아래 실측 기록의 `Askbox.exe`·`Askbox-Setup` 표기는 당시 파일명이다.
 
 
 Notification 알림을 신호로 해당 터미널을 우선 캡처한다. 질문은 터미널에 그대로
-남고, Askbox의 답변은 키 입력으로 전달한다. 전체 보조 스캔은 15초 간격이다.
+남고, claude-widget의 답변은 키 입력으로 전달한다. 전체 보조 스캔은 15초 간격이다.
 알림 폴더는 `fs.watch`로 감시하고 짧은 연속 이벤트는 합친다. 감시 누락·폴더 재생성은
 15초 복구 확인으로 보완하며, 대기 질문과 렌더 재시도는 다음 실행 시각에만 예약한다.
 승인·질문 알림만 우선 캡처하며 유휴·인증 알림은 화면 캡처를 유발하지 않는다.
@@ -651,7 +652,7 @@ Smart App Control 은 **차단**이고, 이 기계는 그게 켜져 있었다. �
 ### 창을 눈으로 확인하는 법 (`--capture`)
 
 ```powershell
-Askbox --capture C:\경로\shot.png
+claude-widget --capture C:\경로\shot.png
 ```
 
 한 바퀴 돌고 **창이 자기를 찍은 뒤 끝낸다.** 투명·GPU 합성 창이라 윈도우의
@@ -781,10 +782,10 @@ claude 세션 **3개**(`pane-alpha` · `pane-bravo` · `pane-charlie`)를 각자
 
 | | |
 | --- | --- |
-| 조용할 때 | `idle` 마스코트 · 툴팁 `Askbox — 조용합니다` |
-| 물음 1건 | `asking` 마스코트 · 툴팁 `Askbox — 물음 1건` |
-| 물음 2건 이상 | `queued` 마스코트 · 툴팁 `Askbox — 물음 N건` |
-| 말썽이 있을 때 | 툴팁 `Askbox — <말썽 제목>` (위젯의 말썽 알림과 같은 제목) |
+| 조용할 때 | `idle` 마스코트 · 툴팁 `claude-widget — 조용합니다` |
+| 물음 1건 | `asking` 마스코트 · 툴팁 `claude-widget — 물음 1건` |
+| 물음 2건 이상 | `queued` 마스코트 · 툴팁 `claude-widget — 물음 N건` |
+| 말썽이 있을 때 | 툴팁 `claude-widget — <말썽 제목>` (위젯의 말썽 알림과 같은 제목) |
 | 왼쪽 클릭 | 위젯 보이기/숨기기 |
 
 트레이 그림은 **위젯에 뜬 마스코트와 같다** — 설정에서 상태별 GIF 를 골랐으면 그것을
@@ -844,7 +845,7 @@ HKCU\Control Panel\NotifyIconSettings\...
 맥에 있고 여기 없는 것은 **최근 기록** 하나다. 기록(`history.jsonl`)을 아직 안 만들어서다 —
 없는 데이터를 섹션만 만들어 보여 주지 않는다.
 
-> 화면을 고칠 때는 `Askbox --capture <파일> --capture-settings` 로 **설정 창을 찍어서**
+> 화면을 고칠 때는 `claude-widget --capture <파일> --capture-settings` 로 **설정 창을 찍어서**
 > 본다. 트레이가 든 그림은 셸이 그리므로 창 캡처로는 확인할 수 없어
 > `--capture-tray` 가 따로 있다 — 그것이 **지금 트레이에 올라간 PNG 를 그대로** 떨군다.
 
@@ -1215,7 +1216,7 @@ Git·Node 를 깔지 않아도 되게 하려는 것이다. 위의 「묶지 않�
 
 | | |
 | --- | --- |
-| 만드는 것 | `dist\Askbox-Setup-<버전>.exe` — NSIS · x64 · 사용자 단위(`%LOCALAPPDATA%\Programs\Askbox`) · 관리자 권한 불필요 · 설치 뒤 바로 실행 |
+| 만드는 것 | `dist\claude-widget-Setup-<버전>.exe` — NSIS · x64 · 사용자 단위(`%LOCALAPPDATA%\Programs\claude-widget`) · 관리자 권한 불필요 · 설치 뒤 바로 실행 |
 | 만드는 곳 | `v*` 태그를 푸시하면 `.github/workflows/release-windows.yml` 이 `windows-2022` 에서 `npm ci` → `npm test` → `npm run dist` 를 돌리고 Release 에 설치 파일과 SHA-256 을 올린다. 수동 실행은 빌드까지만 한다 |
 | 맥에서는 | **못 만든다.** electron-builder 가 받는 `makensis` 가 Intel 맥 실행 파일이라 Rosetta 없는 Apple Silicon 에서 `spawn … -86` 으로 죽는다(실측) |
 | 제거 | 「설정 › 앱」 의 제거기. `installer/installer.nsh` 가 **로그인 자동 실행 등록(`HKCU\...\Run`)을 함께 지운다** — 기본 제거기는 그것을 모른다. **판올림 중에는 지우지 않는다**(새 버전을 깔 때도 옛 제거기가 돌기 때문) |
@@ -1233,7 +1234,7 @@ PowerShell 에서 한다. 관리자 권한은 필요 없다. `$v` 는 확인할 
 
 ```powershell
 $v   = '0.1.5'
-$dir = "$env:LOCALAPPDATA\Programs\Askbox"
+$dir = "$env:LOCALAPPDATA\Programs\claude-widget"
 $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 ```
 
@@ -1248,12 +1249,12 @@ Test-Path $dir                # 이미 있으면 복사 설치(npm run app:insta
 
 SAC 가 `1` 이면 3단계에서 막히는 것이 **예상된 결과**다. 그 사실을 적고 멈춘다.
 
-**1. 받은 파일이 올라간 것과 같은가.** Release 에서 `Askbox-Setup-$v.exe` 와
+**1. 받은 파일이 올라간 것과 같은가.** Release 에서 `claude-widget-Setup-$v.exe` 와
 `.sha256` 을 받은 폴더에서:
 
 ```powershell
-(Get-FileHash ".\Askbox-Setup-$v.exe" -Algorithm SHA256).Hash.ToLower()
-Get-Content ".\Askbox-Setup-$v.exe.sha256"
+(Get-FileHash ".\claude-widget-Setup-$v.exe" -Algorithm SHA256).Hash.ToLower()
+Get-Content ".\claude-widget-Setup-$v.exe.sha256"
 ```
 
 기대: 두 값이 같다.
@@ -1261,7 +1262,7 @@ Get-Content ".\Askbox-Setup-$v.exe.sha256"
 **2. 서명 상태.**
 
 ```powershell
-Get-AuthenticodeSignature ".\Askbox-Setup-$v.exe" | Select-Object Status, SignerCertificate
+Get-AuthenticodeSignature ".\claude-widget-Setup-$v.exe" | Select-Object Status, SignerCertificate
 ```
 
 기대: `NotSigned`. 인증서를 설정하지 않았다 — 빌드 로그의 `signing with signtool.exe` 줄이
@@ -1273,13 +1274,13 @@ Get-AuthenticodeSignature ".\Askbox-Setup-$v.exe" | Select-Object Status, Signer
 - SAC 가 켜져 있으면 차단 창이 뜨고 넘길 버튼이 없다.
 
 ```powershell
-Test-Path "$dir\Askbox.exe"
-Test-Path "$dir\Uninstall Askbox.exe"
-Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Askbox.lnk"
-Test-Path "$env:USERPROFILE\Desktop\Askbox.lnk"
+Test-Path "$dir\claude-widget.exe"
+Test-Path "$dir\Uninstall claude-widget.exe"
+Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\claude-widget.lnk"
+Test-Path "$env:USERPROFILE\Desktop\claude-widget.lnk"
 ```
 
-기대: 모두 `True`. 「설정 › 앱」 목록에 `Askbox` 가 있다.
+기대: 모두 `True`. 「설정 › 앱」 목록에 `claude-widget` 이 있다.
 
 **4. 앱이 제대로 도는가.**
 
@@ -1287,13 +1288,13 @@ Test-Path "$env:USERPROFILE\Desktop\Askbox.lnk"
 - WSL 안의 tmux 에서 claude 세션이 물으면 위젯에 카드가 뜨고, 위젯에서 답하면 터미널에 꽂힌다.
 - 우클릭 → 설정 → 실행 진단에 버전 `$v` 가 보인다.
 
-**5. 로그인 자동 실행 켜기.** 설정에서 켠다(또는 `& "$dir\Askbox.exe" --login-on`).
+**5. 로그인 자동 실행 켜기.** 설정에서 켠다(또는 `& "$dir\claude-widget.exe" --login-on`).
 
 ```powershell
 (Get-ItemProperty $run).Askbox
 ```
 
-기대: `"C:\Users\…\AppData\Local\Programs\Askbox\Askbox.exe"` — 설치 폴더의 exe 를
+기대: `"C:\Users\…\AppData\Local\Programs\claude-widget\claude-widget.exe"` — 설치 폴더의 exe 를
 따옴표로 감싼 값. 로그아웃 → 로그인 해서 위젯이 저절로 뜨는지도 본다.
 
 **6. 판올림 설치 — 자동 실행이 살아남는가.** 다음 버전 설치 파일을 실행한다. 아직 다음 버전이
@@ -1308,7 +1309,7 @@ Test-Path "$env:APPDATA\Askbox\settings.json"
 기대: `Askbox` 값이 **그대로 남아 있다**(`installer/installer.nsh` 의 `${isUpdated}` 가드). 설정도 남는다.
 값이 사라졌으면 가드가 판올림을 못 알아본 것이다.
 
-**7. 제거.** 「설정 › 앱」 → `Askbox` → 제거.
+**7. 제거.** 「설정 › 앱」 → `claude-widget` → 제거.
 
 ```powershell
 Test-Path $dir

@@ -127,7 +127,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             at: log.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? report.write(to: log, atomically: true, encoding: .utf8)
         if state == .needsApproval {
-            print("↳ 시스템 설정 → 일반 → 로그인 항목에서 Askbox 을 켜 주세요")
+            print("↳ 시스템 설정 → 일반 → 로그인 항목에서 claude-widget 을 켜 주세요")
         }
         // 「허용 필요」는 실패가 아니다 — 등록은 됐고 사람의 승인만 남았다.
         return state == .unavailable ? 1 : 0
@@ -346,7 +346,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             contentRect: NSRect(x: 0, y: 0, width: 460, height: 620),
             styleMask: [.titled, .closable, .miniaturizable],
             backing: .buffered, defer: false)
-        window.title = "Askbox 설정"
+        window.title = "claude-widget 설정"
         // 위젯 패널과 같은 이유로 컨트롤러에 맡긴다 — 안쪽 크기에 맞춰 창이 잡힌다.
         let controller = NSHostingController(rootView: view)
         controller.sizingOptions = [.preferredContentSize]

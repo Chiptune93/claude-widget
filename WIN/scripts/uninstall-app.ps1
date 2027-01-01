@@ -1,4 +1,4 @@
-# Askbox 지우기.
+# claude-widget 지우기.
 #
 # **앱 폴더 안에 함께 복사된다** — 저장소가 없어도 지울 수 있어야 하고,
 # 「설정 › 앱」 의 제거 단추가 이 파일을 부른다.
@@ -9,9 +9,9 @@
 $ErrorActionPreference = 'SilentlyContinue'
 
 $target = Split-Path -Parent $MyInvocation.MyCommand.Path
-$exe = Join-Path $target 'Askbox.exe'
+$exe = Join-Path $target 'claude-widget.exe'
 
-Write-Host '🧹 Askbox 를 지웁니다'
+Write-Host '🧹 claude-widget 를 지웁니다'
 
 # 1. 로그인 항목 — 앱이 아직 있을 때 스스로 풀게 한다.
 if (Test-Path $exe) {
@@ -31,8 +31,8 @@ Start-Sleep -Milliseconds 900
 
 # 3. 바로가기
 foreach ($lnk in @(
-    (Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Askbox.lnk'),
-    (Join-Path $env:USERPROFILE 'Desktop\Askbox.lnk'))) {
+    (Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\claude-widget.lnk'),
+    (Join-Path $env:USERPROFILE 'Desktop\claude-widget.lnk'))) {
     if (Test-Path $lnk) { Remove-Item $lnk -Force }
 }
 Write-Host '  ✓ 바로가기'
