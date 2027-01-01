@@ -1233,7 +1233,7 @@ Git·Node 를 깔지 않아도 되게 하려는 것이다. 위의 「묶지 않�
 PowerShell 에서 한다. 관리자 권한은 필요 없다. `$v` 는 확인할 버전이다.
 
 ```powershell
-$v   = '0.1.10'
+$v   = '0.1.11'
 $dir = "$env:LOCALAPPDATA\Programs\Askbox"
 $run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
 ```
