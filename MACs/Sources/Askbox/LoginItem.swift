@@ -9,7 +9,7 @@ import ServiceManagement
 /// 아니라 **지금 상태 그대로**를 보여주고, 무엇을 해야 하는지 말한다.
 ///
 /// **`SMAppService.mainApp` 은 이 기기에서 `.notFound` 다** (실측 2026-09-21):
-/// 그 API 는 앱이 `/Applications` 에 있을 것을 전제하는데, 이 앱은 형제 앱들과 같이
+/// 그 API 는 앱이 `/Applications` 에 있을 것을 전제하는데, 이 앱은
 /// `~/Applications` 에 산다. 그래서 번들 안에 LaunchAgent 를 실어
 /// `SMAppService.agent` 로 등록한다 — 같은 공식 API 계열이고, 시스템 설정의
 /// 「로그인 항목」에도 그대로 뜬다(사용자가 끌 화면이 있다는 뜻이다).

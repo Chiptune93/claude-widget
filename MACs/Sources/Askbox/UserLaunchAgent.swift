@@ -3,7 +3,7 @@ import Foundation
 /// `SMAppService` 가 안 될 때 쓰는 **사용자 LaunchAgent**.
 ///
 /// `SMAppService` 계열은 앱이 `/Applications` 에 있을 것을 전제한다 — 이 앱은
-/// 형제 앱들과 같이 `~/Applications` 에 살아서 `mainApp` 도 번들 `agent` 도
+/// `~/Applications` 에 살아서 `mainApp` 도 번들 `agent` 도
 /// `notFound` 가 나온다 (실측 2026-09-21, Apple Development 서명·번들 검증 통과 상태).
 ///
 /// 그래서 `~/Library/LaunchAgents` 에 plist 를 깔고 `launchctl` 로 물린다.
