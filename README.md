@@ -1,14 +1,19 @@
 <div align="center">
 
-<img src="MACs/Sources/Askbox/Mascots/idle.gif" width="96" alt="claude-widget 마스코트">
+<img src="MACs/Sources/Askbox/Mascots/idle.gif" width="96" alt="Askbox 마스코트">
 
-# claude-widget
+# Askbox
 
-**터미널이 묻는 것을 데스크톱에서 답한다**
+**Claude Code 가 터미널에서 묻는 것을 데스크톱에서 답한다**
 
 macOS · Windows(WSL) · MIT
 
 </div>
+
+> [!IMPORTANT]
+> **Claude Code 전용이다.** Claude Code 가 터미널에 띄우는 승인·질문 화면만 읽는다.
+> Codex · Gemini CLI 같은 다른 도구의 물음이나 일반 셸의 입력 대기(`y/N` · 비밀번호)는 잡지 않는다.
+> Claude 데스크톱 앱과 웹(claude.ai)의 대화도 대상이 아니다.
 
 여러 터미널에서 도는 Claude Code 세션이 승인·선택을 기다릴 때, 그 물음을 바탕화면에
 상주하는 작은 위젯으로 모아 띄운다. 질문은 원래 터미널에도 그대로 남고, 위젯에서 답하면
@@ -73,7 +78,7 @@ macOS · Windows(WSL) · MIT
 ```bash
 git clone https://github.com/Chiptune93/claude-widget.git
 cd claude-widget/MACs && make setup     # 처음: 사전점검 → 설치 → 훅 등록 → 실행
-open ~/Applications/claude-widget.app   # 또는 make run
+open ~/Applications/Askbox.app   # 또는 make run
 
 cd claude-widget/MACs && make update    # 이후 갱신: 받아서 재설치까지 한 줄
 ```
@@ -83,14 +88,14 @@ cd claude-widget/MACs && make update    # 이후 갱신: 받아서 재설치까�
 - 설치는 돌고 있던 앱을 반드시 죽인다(같은 자리를 덮어쓰므로). **죽였으면 다시 띄운다** —
   안 그러면 화면에서 위젯이 사라진 채로 끝나 「앱이 죽었나」 로 읽힌다.
 - 마스코트를 우클릭하면 설정이 열리고, 거기서 **로그인 시 자동 실행**을 켤 수 있다
-  (명령으로는 `claude-widget --login-on`). 지우는 것은 `make uninstall` — 로그인 항목을
+  (명령으로는 `Askbox --login-on`). 지우는 것은 `make uninstall` — 로그인 항목을
   먼저 풀고 앱을 지운다.
 - 명령행 도구(CLT)만으로는 빌드되지 않는다. SwiftUI 매크로 플러그인이 Xcode 에만 있다.
 
 **배포 파일로 받기.** [Releases](https://github.com/Chiptune93/claude-widget/releases) 에서
-`claude-widget-<버전>-macos-arm64.zip` 을 받아 풀어 쓴다. Xcode 가 필요 없다.
+`Askbox-<버전>-macos-arm64.zip` 을 받아 풀어 쓴다. Xcode 가 필요 없다.
 
-1. `claude-widget.app` 을 **응용 프로그램 폴더로 먼저 옮긴다.** 다운로드 폴더에서 바로 열면
+1. `Askbox.app` 을 **응용 프로그램 폴더로 먼저 옮긴다.** 다운로드 폴더에서 바로 열면
    macOS 가 임시 위치에서 실행해 로그인 자동 실행이 제대로 걸리지 않을 수 있다.
 2. 앱을 열면 「확인되지 않은 개발자」 경고가 뜬다 — **완료**를 누른다.
 3. 시스템 설정 › 개인정보 보호 및 보안 맨 아래의 **「그래도 열기」** → 다시 **열기**.
@@ -102,7 +107,7 @@ cd claude-widget/MACs && make update    # 이후 갱신: 받아서 재설치까�
 ### 윈도우 (WSL)
 
 **설치 파일로 받기.** 저장소의 [Releases](https://github.com/Chiptune93/claude-widget/releases)
-에서 `claude-widget-Setup-<버전>.exe` 를 받아 실행한다. 사용자 단위로 깔리고 관리자 권한은
+에서 `Askbox-Setup-<버전>.exe` 를 받아 실행한다. 사용자 단위로 깔리고 관리자 권한은
 필요 없다. 태그를 달면 GitHub Actions 가 만들어 올린다(`.github/workflows/release-windows.yml`).
 
 > [!CAUTION]
@@ -354,7 +359,7 @@ GitHub Actions 맥 러너가 태그마다 빌드·서명·공증해 Release 에 
 
 **서명은 없고, 그게 실제로 막는다.** 이 기계는 **Smart App Control** 이 켜져 있어
 묶은 앱을 경고가 아니라 **차단**했다. 가르는 것은 서명이 아니라 **평판**이다 — 무서명이라도
-널리 쓰이는 `electron.exe` 는 돌고, 우리가 묶은 세상에 하나뿐인 `claude-widget.exe` 는
+널리 쓰이는 `electron.exe` 는 돌고, 우리가 묶은 세상에 하나뿐인 `Askbox.exe` 는
 막힌다. **저장소를 배포해도 이건 해결되지 않는다**(받는 사람이 빌드해도 결과는 여전히
 처음 보는 파일이다). 갈라 본 표는 [`WIN/README.md`](WIN/README.md) 의 [설치] 에 있다.
 
@@ -373,8 +378,8 @@ GitHub Actions 맥 러너가 태그마다 빌드·서명·공증해 Release 에 
 
 ## 이름과 라이선스
 
-앱 이름은 `claude-widget` 이다. 기존 설치의 설정·기록·권한 연결을 유지하려고 번들 식별자
-`io.github.chiptune93.askbox`, 내부 `Askbox` 저장 경로와 훅 파일명은 유지한다.
+앱 이름은 `Askbox` 다(저장소 이름은 `claude-widget` 그대로다). v0.1.10 까지는 `claude-widget` 이라는 이름이었고, 설치 스크립트가 옛 설치본을
+찾아 바꾼다. 번들 식별자는 `io.github.chiptune93.askbox` 다.
 
 마스코트는 이 저장소의 `scripts/make-mascots.py` 가 그린 것이고 같은 라이선스를 따른다.
 

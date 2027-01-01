@@ -47,7 +47,7 @@ const here = dirname(fileURLToPath(import.meta.url));
  */
 // 표시 이름과 별개로 기존 설정·기록·훅 저장소를 유지한다.
 app.setPath('userData', join(app.getPath('appData'), 'Askbox'));
-app.setName('claude-widget');
+app.setName('Askbox');
 if (!app.requestSingleInstanceLock()) app.quit();
 
 /**
@@ -155,7 +155,7 @@ function openSettings() {
     // 맥과 같은 폭(460). 다르면 같은 줄이 다르게 접힌다.
     width: 460,
     height: 780,
-    title: 'claude-widget 설정',
+    title: 'Askbox 설정',
     minimizable: false,
     maximizable: false,
     backgroundColor: '#1a1a1c',
@@ -189,9 +189,9 @@ function openSettings() {
 let trayImages = {};
 
 function trayTooltip(state) {
-  if (state.trouble) return `claude-widget — ${state.trouble.title}`;
-  if (!state.waiting) return 'claude-widget — 조용합니다';
-  return `claude-widget — 물음 ${state.waiting}건`;
+  if (state.trouble) return `Askbox — ${state.trouble.title}`;
+  if (!state.waiting) return 'Askbox — 조용합니다';
+  return `Askbox — 물음 ${state.waiting}건`;
 }
 
 function refreshTrayMenu() {
@@ -220,7 +220,7 @@ function toggleWidget() {
 function ensureTray() {
   if (tray || !trayImages.idle) return;
   tray = new Tray(nativeImage.createFromDataURL(trayImages.idle));
-  tray.setToolTip('claude-widget — 조용합니다');
+  tray.setToolTip('Askbox — 조용합니다');
   // 왼쪽 클릭은 **보이기/숨기기**. 트레이에 둔 물건의 관습이다.
   tray.on('click', toggleWidget);
   refreshTrayMenu();
@@ -718,8 +718,8 @@ ipcMain.handle('askbox:quit', (event) => { if (fromWindow(event, widget)) app.qu
 // ── 생명주기 ─────────────────────────────────────────────────────────────────
 
 /**
- * `claude-widget --login-on` / `--login-off` — **창을 띄우지 않고** 로그인 항목만 바꾸고 끝낸다.
- * 맥 판에도 같은 것이 있다(`claude-widget --login-on`).
+ * `Askbox --login-on` / `--login-off` — **창을 띄우지 않고** 로그인 항목만 바꾸고 끝낸다.
+ * 맥 판에도 같은 것이 있다(`Askbox --login-on`).
  *
  * 윈도우 GUI 앱에는 콘솔이 안 붙어 `console.log` 가 어디에도 안 보인다.
  * 그래서 **결과는 종료코드로 말한다** — 0 은 된 것, 1 은 안 된 것.

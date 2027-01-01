@@ -48,8 +48,8 @@ const wsl = (script) => {
   return { ok: r.status === 0, out: (r.stdout ?? Buffer.alloc(0)).toString('utf8').trim() };
 };
 
-const START_MENU = join(process.env.APPDATA ?? '', 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'claude-widget.lnk');
-const DESKTOP = join(process.env.USERPROFILE ?? '', 'Desktop', 'claude-widget.lnk');
+const START_MENU = join(process.env.APPDATA ?? '', 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Askbox.lnk');
+const DESKTOP = join(process.env.USERPROFILE ?? '', 'Desktop', 'Askbox.lnk');
 
 // ── 되돌리기 ─────────────────────────────────────────────────────────────────
 
@@ -145,7 +145,7 @@ console.log('\n🔗 바로가기');
 for (const [name, lnk] of [['시작 메뉴', START_MENU], ['바탕화면', DESKTOP]]) {
   const saved = shortcut(lnk);
   console.log(saved.ok ? `  ✓ ${name}` : `  ⚠️  ${name} — 못 만들었습니다`);
-  if (saved.ok) ps(shortcutMigrationScript(join(dirname(lnk), 'Askbox.lnk'), lnk, [ELECTRON, installationPaths(process.env.LOCALAPPDATA ?? '').legacyExecutable]));
+  if (saved.ok) ps(shortcutMigrationScript(join(dirname(lnk), 'claude-widget.lnk'), lnk, [ELECTRON, installationPaths(process.env.LOCALAPPDATA ?? '').legacyExecutable]));
 }
 
 // ── 5. 띄우기 ────────────────────────────────────────────────────────────────

@@ -10,7 +10,7 @@
 #   update  받아서 재설치      clean      산출물 제거
 #   uninstall  설치본과 로그인 항목 제거
 
-APP_NAME := claude-widget
+APP_NAME := Askbox
 INSTALL_DIR := $(HOME)/Applications
 BUILD_DIR_NAME := build
 LSREGISTER := /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/Support/lsregister

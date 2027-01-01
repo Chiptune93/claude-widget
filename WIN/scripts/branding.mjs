@@ -1,7 +1,7 @@
 import { win32 } from 'node:path';
 
-export const PRODUCT_NAME = 'claude-widget';
-export const LEGACY_NAME = 'Askbox';
+export const PRODUCT_NAME = 'Askbox';
+export const LEGACY_NAME = 'claude-widget';
 export const DATA_NAME = 'Askbox';
 export const APP_ID = 'io.github.chiptune93.askbox';
 const quote = (value) => `'${String(value).replace(/'/g, "''")}'`;

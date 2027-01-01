@@ -1,11 +1,12 @@
-# claude-widget (macOS) — 터미널이 묻는 것을 데스크톱에서 답한다
+# Askbox (macOS) — 터미널이 묻는 것을 데스크톱에서 답한다
 
 Notification 알림을 신호로 해당 터미널을 우선 캡처한다. 질문은 터미널에 그대로
-남고, claude-widget의 답변은 키 입력으로 전달한다. 전체 보조 스캔은 15초 간격이다.
+남고, Askbox의 답변은 키 입력으로 전달한다. 전체 보조 스캔은 15초 간격이다.
 적용 범위는 [루트 README의 어떻게 동작하나](../README.md#어떻게-동작하나)를 참고한다.
 아래 과거 실측은 당시 구현의 기록이며, 새 스케줄의 실제 환경 측정값은 아니다.
 
 > 저장소 소개는 [`../README.md`](../README.md), 윈도우 판은 [`../WIN/`](../WIN/README.md).
+> **Claude Code 전용이다** — 다른 도구의 물음은 잡지 않는다.
 > **이 문서의 모든 경로와 명령은 `MACs/` 안에서 실행하는 것을 전제로 한다.**
 
 여러 터미널에서 도는 Claude Code 세션이 승인·선택을 기다릴 때, 그 물음을 바탕화면에
@@ -237,9 +238,9 @@ identity 가 달라져 **터미널 접근 권한이 매번 끊긴다** — 이 �
 설정 창의 토글, 또는 명령으로:
 
 ```bash
-~/Applications/claude-widget.app/Contents/MacOS/claude-widget --login-on
-~/Applications/claude-widget.app/Contents/MacOS/claude-widget --login-off
-~/Applications/claude-widget.app/Contents/MacOS/claude-widget --login-status --verbose
+~/Applications/Askbox.app/Contents/MacOS/Askbox --login-on
+~/Applications/Askbox.app/Contents/MacOS/Askbox --login-off
+~/Applications/Askbox.app/Contents/MacOS/Askbox --login-status --verbose
 ```
 
 **경로가 둘이고, 되는 쪽으로 간다.**
@@ -262,7 +263,7 @@ identity 가 달라져 **터미널 접근 권한이 매번 끊긴다** — 이 �
 ## 쓰기 (개발 빌드)
 
 ```bash
-swift build && ./.build/debug/claude-widget
+swift build && ./.build/debug/Askbox
 ```
 
 개발 빌드에서는 로그인 항목을 켤 수 없다 — 번들이 아니라서 시스템이 등록할 대상을
@@ -271,10 +272,10 @@ swift build && ./.build/debug/claude-widget
 눈으로 못 보는 환경(화면 기록 권한 없음)을 위한 두 경로:
 
 ```bash
-./.build/debug/claude-widget --scan                        # 지금 무엇이 묻고 있는지
-./.build/debug/claude-widget --scan --backend terminal-app # 다른 어댑터로
-./.build/debug/claude-widget --snapshot card.png --state queued
-./.build/debug/claude-widget --gifinfo ~/내.gif            # 몇 장으로 펼쳐지는지
+./.build/debug/Askbox --scan                        # 지금 무엇이 묻고 있는지
+./.build/debug/Askbox --scan --backend terminal-app # 다른 어댑터로
+./.build/debug/Askbox --snapshot card.png --state queued
+./.build/debug/Askbox --gifinfo ~/내.gif            # 몇 장으로 펼쳐지는지
 ```
 
 ## 창 거동
@@ -409,8 +410,8 @@ claude 의 질문 폼은 한 번에 여러 개를 묻고, 하나 답하면 **저
 **프로세스는 도는데 화면에 아무것도 없다면** 창이 어디 있는지부터 본다.
 
 ```bash
-pgrep -fl "claude-widget.app/Contents/MacOS/claude-widget"
-osascript -e 'tell application "System Events" to tell process "claude-widget"
+pgrep -fl "Askbox.app/Contents/MacOS/Askbox"
+osascript -e 'tell application "System Events" to tell process "Askbox"
   set p to position of window 1
   set s to size of window 1
   return "x=" & (item 1 of p) & " y=" & (item 2 of p) & " w=" & (item 1 of s) & " h=" & (item 2 of s)
@@ -432,7 +433,7 @@ end tell'
   그래도 안 되면 **클릭 없이 여는 길**이 있다:
 
   ```bash
-  ~/Applications/claude-widget.app/Contents/MacOS/claude-widget --settings
+  ~/Applications/Askbox.app/Contents/MacOS/Askbox --settings
   ```
 
   (도는 위젯에게 분산 알림으로 «설정 열어라» 를 보낸다. ctrl+클릭도 우클릭으로 받는다.)
@@ -585,8 +586,8 @@ MIT — [`../LICENSE`](../LICENSE) 참조.
 
 ### 이름에 대하여 (2026-09-22 정리)
 
-앱 표시명과 실행 파일은 `claude-widget`이다. 기존 설정과 권한을 유지하기 위해
-번들 식별자와 `Askbox` 데이터 경로는 보존한다. Anthropic과 관계없는 개인 프로젝트다.
+앱 표시명 · 실행 파일 · 데이터 경로는 모두 `Askbox`다. v0.1.10 까지 쓰던 `claude-widget` 설치본은
+`make install` 이 바꿔 준다. Anthropic과 관계없는 개인 프로젝트다.
 
 `Tests/AskCoreTests/Fixtures/` 와 테스트에는 `ClaudeAsk` 라는 글자가 남아 있다.
 **그건 앱 이름이 아니라 측정 당시 화면에 실제로 친 글자다** — 고치면 실측 자료가 아니게 된다.

@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "Askbox",
     platforms: [.macOS(.v14)],
-    products: [.executable(name: "claude-widget", targets: ["Askbox"])],
+    products: [.executable(name: "Askbox", targets: ["Askbox"])],
     targets: [
         // 순수 규칙만. 화면 파싱·spool 해석·tmux 명령 조립은 전부 여기서 하고
         // 실행(프로세스·파일·UI)은 앱이 한다 — 그래야 테스트가 붙는다.

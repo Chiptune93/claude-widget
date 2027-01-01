@@ -100,14 +100,14 @@ const wasRunning = Number(running) > 0;
 
 if (before !== after && wasRunning) {
   if (has('--no-restart')) {
-    console.log('\n⚠️  돌고 있는 claude-widget 는 **옛 코드**를 쥐고 있습니다 — 껐다 켜야 보입니다');
+    console.log('\n⚠️  돌고 있는 Askbox 는 **옛 코드**를 쥐고 있습니다 — 껐다 켜야 보입니다');
   } else {
-    console.log('\n🔄 돌고 있던 claude-widget 를 다시 띄웁니다');
+    console.log('\n🔄 돌고 있던 Askbox 를 다시 띄웁니다');
     ps(`${RUNNING} | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }`);
     ps(`Start-Process ${psq(ELECTRON)} -ArgumentList ${psq(ROOT)} -WorkingDirectory ${psq(ROOT)}`);
   }
 } else if (before !== after) {
-  console.log('\n   (claude-widget 가 떠 있지 않습니다 — 다음에 띄우면 새 판입니다)');
+  console.log('\n   (Askbox 가 떠 있지 않습니다 — 다음에 띄우면 새 판입니다)');
 }
 
 console.log('');

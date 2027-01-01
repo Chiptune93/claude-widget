@@ -59,10 +59,10 @@ jobs:
       - name: Checksum
         run: |
           $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
-          $exe = "dist/claude-widget-Setup-$version.exe"
+          $exe = "dist/Askbox-Setup-$version.exe"
           if (-not (Test-Path $exe)) { throw "설치 파일이 없습니다: $exe" }
           $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
-          "$hash  claude-widget-Setup-$version.exe" | Out-File "$exe.sha256" -Encoding ascii
+          "$hash  Askbox-Setup-$version.exe" | Out-File "$exe.sha256" -Encoding ascii
           Get-Item $exe | Select-Object Name, Length
           Get-Content "$exe.sha256"
 
@@ -73,15 +73,15 @@ jobs:
         run: |
           $tag = $env:GITHUB_REF_NAME
           $version = $tag.TrimStart('v')
-          $files = @("dist/claude-widget-Setup-$version.exe", "dist/claude-widget-Setup-$version.exe.sha256")
+          $files = @("dist/Askbox-Setup-$version.exe", "dist/Askbox-Setup-$version.exe.sha256")
           $notes = @"
-          ## Windows — ``claude-widget-Setup-$version.exe``
+          ## Windows — ``Askbox-Setup-$version.exe``
 
           윈도우 설치 파일 (x64 · 사용자 단위 설치 · 관리자 권한 불필요)
 
           - **서명이 없다.** 「Windows의 PC 보호」 창이 뜨면 **추가 정보 → 실행**.
           - **Smart App Control 이 켜진 기계에서는 차단된다.** 그때는 소스 설치(``npm run setup``)를 쓴다.
-          - WSL 과 그 안의 tmux 가 필요하다.
+          - **Claude Code 전용이다.** WSL 과 그 안의 tmux 에서 도는 Claude Code 의 질문을 잡는다.
           - 설정·기록은 ``%APPDATA%\Askbox`` 에 있고 제거해도 남는다.
           "@
           gh release view $tag --repo $env:GITHUB_REPOSITORY *> $null
@@ -89,5 +89,5 @@ jobs:
             # 다시 돌린 경우 — 같은 이름의 파일만 바꿔 올린다.
             gh release upload $tag @files --clobber --repo $env:GITHUB_REPOSITORY
           } else {
-            gh release create $tag @files --title "claude-widget $tag" --notes $notes --repo $env:GITHUB_REPOSITORY
+            gh release create $tag @files --title "Askbox $tag" --notes $notes --repo $env:GITHUB_REPOSITORY
           }
